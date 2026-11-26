@@ -13,9 +13,9 @@
 namespace kugelaudio {
 
 /// Default canonical, geo-routed API endpoint.
-inline constexpr const char* kDefaultApiUrl = "https://api.kugelaudio.com";
+inline constexpr const char* kDefaultApiUrl = "https://api.elbic.com";
 /// Direct EU endpoint.
-inline constexpr const char* kEuApiUrl = "https://api.eu.kugelaudio.com";
+inline constexpr const char* kEuApiUrl = "https://api.eu.elbic.com";
 /// Default text-to-speech model.
 inline constexpr const char* kDefaultModel = "kugel-3.5";
 
@@ -57,7 +57,7 @@ struct ClientOptions {
   /// `std::nullopt` disables them.
   std::optional<std::chrono::seconds> keepalive_ping_interval{std::chrono::seconds(20)};
   /// Opt in or out of anonymous client-error diagnostics. `std::nullopt`
-  /// enables them only for the hosted `*.kugelaudio.com` API. The
+  /// enables them only for the hosted `*.elbic.com` (or `*.kugelaudio.com`) API. The
   /// `KUGELAUDIO_TELEMETRY` environment variable (`1/true/on/yes` or
   /// `0/false/off/no`) overrides this field. Reports never contain text,
   /// audio, URLs, keys or error messages.

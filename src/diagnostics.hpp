@@ -82,12 +82,12 @@ struct Config {
   bool inert() const { return !enabled || url.empty(); }
 
   /// First match wins: env `KUGELAUDIO_TELEMETRY`, the `telemetry` option,
-  /// then enabled only for hosts ending in `.kugelaudio.com`.
+  /// then enabled only for hosts ending in `.elbic.com` or `.kugelaudio.com`.
   static Config resolve(const std::string& api_url, std::optional<bool> telemetry,
                         HeaderList auth_headers, const EnvReader& env = {});
 };
 
-/// `hosted` when the host ends in `.kugelaudio.com`, else `custom`.
+/// `hosted` when the host ends in `.elbic.com` or `.kugelaudio.com`, else `custom`.
 std::string endpoint_kind_for(const std::string& api_url);
 /// `cpp/<compiler major.minor.patch>`.
 std::string runtime_string();

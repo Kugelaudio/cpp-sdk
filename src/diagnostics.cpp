@@ -103,10 +103,12 @@ std::uint64_t now_unix_nano() {
 
 std::string endpoint_kind_for(const std::string& api_url) {
   const std::string host = host_of(api_url);
-  const std::string suffix = ".kugelaudio.com";
-  if (host.size() > suffix.size() &&
-      host.compare(host.size() - suffix.size(), suffix.size(), suffix) == 0) {
-    return "hosted";
+  // Hosted API domains: elbic, and kugelaudio for clients pinned to the old hosts.
+  for (const std::string suffix : {".elbic.com", ".kugelaudio.com"}) {
+    if (host.size() > suffix.size() &&
+        host.compare(host.size() - suffix.size(), suffix.size(), suffix) == 0) {
+      return "hosted";
+    }
   }
   return "custom";
 }

@@ -59,7 +59,7 @@ class Client {
   /// True when the pooled TTS WebSocket is open.
   bool is_connected() const;
 
-  /// The resolved API base URL, e.g. "https://api.kugelaudio.com".
+  /// The resolved API base URL, e.g. "https://api.elbic.com".
   const std::string& api_url() const;
   /// The resolved TTS WebSocket base URL.
   const std::string& tts_url() const;

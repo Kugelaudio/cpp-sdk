@@ -5,7 +5,7 @@ REST generation, WebSocket streaming, token-by-token streaming sessions for LLM
 agents, multi-context sessions, voices and voice cloning, pronunciation
 dictionaries, word timestamps and speech enhancement.
 
-[Get an API key](https://kugelaudio.com/dashboard) · [API reference](https://docs.kugelaudio.com) · [Error codes](https://docs.kugelaudio.com/api-reference/errors)
+[Get an API key](https://www.elbic.com/dashboard) · [API reference](https://docs.elbic.com) · [Error codes](https://docs.elbic.com/api-reference/errors)
 
 ## Requirements
 
@@ -89,7 +89,7 @@ int main() {
 ```
 
 `generate()` uses `POST /v1/tts/generate`. Every
-[generation parameter](https://docs.kugelaudio.com/api-reference/tts/generate) is a
+[generation parameter](https://docs.elbic.com/api-reference/tts/generate) is a
 field of `GenerateRequest`: `model_id` (`kugel-3.5` by default), `cfg_scale`
 (clamped to 1.2-2.5), `temperature`, `max_new_tokens`, `sample_rate`,
 `output_format` (for example `ulaw_8000` for telephony), `normalize`, `language`,
@@ -201,14 +201,14 @@ client.enhance().stream(kugelaudio::load_audio_stream("noisy.wav"), options,
 ```cpp
 kugelaudio::ClientOptions options;
 options.api_key = "YOUR_API_KEY";
-options.region = kugelaudio::Region::EU;  // https://api.eu.kugelaudio.com
+options.region = kugelaudio::Region::EU;  // https://api.eu.elbic.com
 kugelaudio::Client client{options};
 ```
 
 An `eu-` prefix on the API key selects the EU endpoint too (the prefix is
 stripped before authenticating). Priority: `api_url` > `region` > key prefix >
-the canonical geo-routed `https://api.kugelaudio.com`. See
-[Regions](https://docs.kugelaudio.com/guides/regions).
+the canonical geo-routed `https://api.elbic.com`. See
+[Regions](https://docs.elbic.com/guides/regions).
 
 ## Errors
 
@@ -264,7 +264,7 @@ options.telemetry = false;
 ```
 
 or `KUGELAUDIO_TELEMETRY=0` in the environment (which overrides the option in
-both directions). Details: [SDK diagnostics](https://docs.kugelaudio.com/sdks/telemetry).
+both directions). Details: [SDK diagnostics](https://docs.elbic.com/sdks/telemetry).
 
 ## Logging
 

@@ -54,7 +54,7 @@ struct FakeSender {
 };
 
 diag::Config enabled_config() {
-  return diag::Config::resolve("https://api.kugelaudio.com", true,
+  return diag::Config::resolve("https://api.elbic.com", true,
                                {{"Authorization", "Bearer k"}, {"X-API-Key", "k"}},
                                env_with(std::nullopt));
 }
@@ -74,7 +74,7 @@ std::map<std::string, json> attributes_of(const json& record) {
 }  // namespace
 
 TEST(DiagnosticsConfig, Enablement) {
-  const std::string hosted = "https://api.eu.kugelaudio.com";
+  const std::string hosted = "https://api.eu.elbic.com";
   const std::string custom = "https://tts.example.com";
   EXPECT_TRUE(diag::Config::resolve(hosted, std::nullopt, {}, env_with(std::nullopt)).enabled);
   EXPECT_FALSE(diag::Config::resolve(custom, std::nullopt, {}, env_with(std::nullopt)).enabled);
@@ -88,9 +88,11 @@ TEST(DiagnosticsConfig, Enablement) {
   EXPECT_TRUE(diag::Config::resolve(hosted, std::nullopt, {}, env_with("maybe")).enabled);
 
   const auto config = diag::Config::resolve(hosted + "/", std::nullopt, {}, env_with(std::nullopt));
-  EXPECT_EQ(config.url, "https://api.eu.kugelaudio.com/v1/sdk-diagnostics");
+  EXPECT_EQ(config.url, "https://api.eu.elbic.com/v1/sdk-diagnostics");
   EXPECT_EQ(config.endpoint_kind, "hosted");
+  EXPECT_EQ(diag::endpoint_kind_for("https://api.kugelaudio.com"), "hosted");
   EXPECT_EQ(diag::endpoint_kind_for("https://kugelaudio.com.evil.example"), "custom");
+  EXPECT_EQ(diag::endpoint_kind_for("https://elbic.com.evil.example"), "custom");
   EXPECT_EQ(diag::endpoint_kind_for("http://127.0.0.1:8000"), "custom");
 }
 
@@ -278,8 +280,7 @@ TEST(DiagnosticsReporter, PayloadTooLargeIsNotRetriedTransportErrorIsRetriedOnce
 
 TEST(DiagnosticsReporter, DisabledSendsNothing) {
   FakeSender fake;
-  auto config =
-      diag::Config::resolve("https://api.kugelaudio.com", false, {}, env_with(std::nullopt));
+  auto config = diag::Config::resolve("https://api.elbic.com", false, {}, env_with(std::nullopt));
   auto reporter = diag::Reporter::create(config, fake.sender(), "none", false);
   reporter->report("request_failed", {});
   reporter->note_failure();

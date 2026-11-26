@@ -245,7 +245,7 @@ double clamp_cfg_scale(double cfg_scale) noexcept;
 
 /// One text-to-speech request (REST `generate` and WebSocket `stream`).
 ///
-/// Field meanings and ranges: https://docs.kugelaudio.com/api-reference/tts/generate
+/// Field meanings and ranges: https://docs.elbic.com/api-reference/tts/generate
 struct GenerateRequest {
   /// Text to synthesize (2-10,000 characters). Supports `<break>`, `<spell>`
   /// and `<prosody rate>` tags.

@@ -55,8 +55,8 @@ TEST(Endpoints, ClientUsesKeyPrefixAndTtsUrl) {
   options.api_key = "eu-secret";
   options.telemetry = false;
   ka::Client eu(options);
-  EXPECT_EQ(eu.api_url(), "https://api.eu.kugelaudio.com");
-  EXPECT_EQ(eu.tts_url(), "https://api.eu.kugelaudio.com");
+  EXPECT_EQ(eu.api_url(), "https://api.eu.elbic.com");
+  EXPECT_EQ(eu.tts_url(), "https://api.eu.elbic.com");
 
   options.api_url = "http://localhost:9000/";
   options.tts_url = "http://localhost:9001/";
@@ -75,14 +75,14 @@ TEST(Client, EmptyKeyIsValidationError) {
 }
 
 TEST(Urls, WebSocketAndQuery) {
-  EXPECT_EQ(kd::to_ws_url("https://api.kugelaudio.com"), "wss://api.kugelaudio.com");
+  EXPECT_EQ(kd::to_ws_url("https://api.elbic.com"), "wss://api.elbic.com");
   EXPECT_EQ(kd::to_ws_url("http://127.0.0.1:8080"), "ws://127.0.0.1:8080");
   EXPECT_EQ(kd::url_encode("a b&c=d/é"), "a%20b%26c%3Dd%2F%C3%A9");
   EXPECT_EQ(kd::append_query("https://x/ws", {{"a", "1"}}), "https://x/ws?a=1");
   EXPECT_EQ(kd::append_query("https://x/ws?a=1", {{"b", "2"}}), "https://x/ws?a=1&b=2");
   const auto sdk = kd::build_query(kd::sdk_query_params());
   EXPECT_EQ(sdk, std::string("sdk=cpp&sdk_version=") + ka::kVersion);
-  EXPECT_EQ(kd::host_of("https://API.eu.kugelaudio.com:443/v1"), "api.eu.kugelaudio.com");
+  EXPECT_EQ(kd::host_of("https://API.eu.elbic.com:443/v1"), "api.eu.elbic.com");
   EXPECT_EQ(kd::host_of("http://[::1]:80/x"), "::1");
   EXPECT_EQ(kd::redact_queries("connect to wss://h/ws?api_key=secret failed"),
             "connect to wss://h/ws?<redacted> failed");
@@ -145,7 +145,7 @@ TEST(Errors, FastApiDetailListAndRawText) {
 
 TEST(Errors, AuthenticationDefaultMessage) {
   const auto error = rethrow_as<ka::AuthenticationError>(kd::classify_http_response(401, "", {}));
-  EXPECT_NE(error.message().find("www.kugelaudio.com/dashboard"), std::string::npos);
+  EXPECT_NE(error.message().find("www.elbic.com/dashboard"), std::string::npos);
   EXPECT_EQ(error.error_code(), "UNAUTHORIZED");
 }
 
